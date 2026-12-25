@@ -6,7 +6,7 @@ Công cụ dòng lệnh quét một folder và liệt kê các file có nội du
 
 ## Dùng thử
 
-Cần Rust 1.89 trở lên, chạy trên macOS hoặc Linux.
+Đã thử với Rust 1.101 trên macOS. Không chạy trên Windows.
 
 ```sh
 cargo install --path .
