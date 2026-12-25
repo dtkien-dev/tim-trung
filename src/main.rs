@@ -43,14 +43,13 @@ fn main() -> ExitCode {
 
 /// Đổi số byte sang đơn vị dễ đọc, tính theo 1000 giống Finder.
 fn readable(bytes: u64) -> String {
-    let mut value = bytes as f64;
-    for unit in ["B", "KB", "MB", "GB"] {
+    if bytes < 1000 {
+        return format!("{bytes} B");
+    }
+    let mut value = bytes as f64 / 1000.0;
+    for unit in ["KB", "MB", "GB"] {
         if value < 1000.0 {
-            return if unit == "B" {
-                format!("{bytes} B")
-            } else {
-                format!("{value:.1} {unit}")
-            };
+            return format!("{value:.1} {unit}");
         }
         value /= 1000.0;
     }
